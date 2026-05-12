@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pixel Gear — Digital Growth Partner</title>
+<meta name="description" content="Pixel Gear is a full-service digital growth agency in Dhaka, Bangladesh — creative design, paid ads, web development, SEO and analytics under one roof." />
+<link rel="icon" type="image/png" href="assets/pixel-gear-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg-0:#0a0410;
+    --bg-1:#120821;
+    --bg-2:#1a0b2e;
+    --ink-0:#f6eefd;
+    --ink-1:#cdb6dd;
+    --ink-2:#8a719c;
+    --ink-3:#5a4470;
+    --plum:#6A2A85;
+    --magenta:#B41E8C;
+    --glow:#d44dbf;
+    --plum-rgb:106,42,133;
+    --magenta-rgb:180,30,140;
+    --glow-rgb:212,77,191;
+    --orb-mid:#7e2fa3;
+    --orb-opacity:.55;
+    --orb-c-opacity:.4;
+    --section-pad:128px;
+    --container-w:1280px;
+    --display-font:'Space Grotesk';
+    --italic-font:'Instrument Serif';
+    --mono-font:'JetBrains Mono';
+    --line:rgba(var(--glow-rgb),.14);
+    --line-2:rgba(var(--glow-rgb),.28);
+    --card:rgba(255,255,255,.025);
+    --card-hi:rgba(255,255,255,.05);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg-0);color:var(--ink-0);font-family:var(--display-font),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{position:relative;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%}
+
+  /* ============ AMBIENT BACKGROUND ============ */
+  .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;will-change:transform;transition:opacity .4s}
+  .orb.a{width:620px;height:620px;background:radial-gradient(circle,var(--magenta) 0%, transparent 60%);top:-180px;left:-120px;animation:float1 18s ease-in-out infinite;opacity:var(--orb-opacity)}
+  .orb.b{width:520px;height:520px;background:radial-gradient(circle,var(--plum) 0%, transparent 60%);top:30%;right:-120px;animation:float2 22s ease-in-out infinite;opacity:var(--orb-opacity)}
+  .orb.c{width:480px;height:480px;background:radial-gradient(circle,var(--orb-mid) 0%, transparent 60%);top:75%;left:35%;animation:float3 26s ease-in-out infinite;opacity:var(--orb-c-opacity)}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.1)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,80px) scale(1.08)}}
+  @keyframes float3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-60px) scale(1.12)}}
+
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(to right, rgba(var(--magenta-rgb),.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(var(--magenta-rgb),.05) 1px, transparent 1px);
+    background-size:80px 80px;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+  /* ============ LAYOUT ============ */
+  .wrap{position:relative;z-index:2}
+  .container{max-width:var(--container-w);margin:0 auto;padding:0 32px}
+  section{position:relative;padding:var(--section-pad) 0;z-index:2}
+
+  /* ============ NAV ============ */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 0;transition:all .4s ease;backdrop-filter:blur(0)}
+  .nav.scrolled{padding:14px 0;background:rgba(10,4,16,.6);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .logo-img{height:44px;width:auto;display:block;transition:transform .4s ease, filter .4s}
+  .logo:hover .logo-img{transform:scale(1.04)}
+
+  .nav-links{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:100px;padding:6px}
+  .nav-links a{position:relative;padding:9px 18px;font-size:13.5px;color:var(--ink-1);border-radius:100px;transition:color .3s;font-weight:500}
+  .nav-links a:hover{color:var(--ink-0)}
+  .nav-links a.active{color:var(--ink-0);background:linear-gradient(135deg,rgba(var(--plum-rgb),.5),rgba(var(--magenta-rgb),.5));box-shadow:inset 0 0 0 1px rgba(var(--glow-rgb),.3)}
+
+  .cta{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 22px;font-size:13.5px;font-weight:500;border-radius:100px;
+    background:linear-gradient(135deg,var(--plum),var(--magenta));
+    box-shadow:0 8px 30px -10px var(--magenta), inset 0 1px 0 rgba(255,255,255,.2);
+    transition:transform .3s, box-shadow .3s;color:#fff;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--magenta),var(--glow));opacity:0;transition:opacity .3s}
+  .cta:hover{transform:translateY(-1px);box-shadow:0 12px 40px -10px var(--magenta)}
+  .cta:hover::before{opacity:1}
+  .cta > *{position:relative;z-index:1}
+  .cta-arrow{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--plum)}
+
+  /* ============ HERO ============ */
+  .hero{padding-top:200px;padding-bottom:120px;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;font-size:12px;font-family:var(--mono-font),monospace;
+    color:var(--ink-1);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:100px;letter-spacing:.04em}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:#5ee47b;box-shadow:0 0 12px #5ee47b}
+  .badge b{color:var(--ink-0);font-weight:500}
+
+  .hero h1{font-family:var(--display-font),sans-serif;font-weight:500;font-size:clamp(48px,7.4vw,108px);line-height:.96;letter-spacing:-.035em;margin:28px 0 32px}
+  .hero h1 .italic{font-family:var(--italic-font),serif;font-style:italic;font-weight:400;
+    background:linear-gradient(135deg,var(--glow) 0%, var(--magenta) 50%, var(--plum) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    position:relative;display:inline-block}
+  .hero h1 .italic::after{content:"";position:absolute;left:0;right:0;bottom:.1em;height:2px;background:linear-gradient(90deg,transparent,var(--glow),transparent);opacity:.5}
+
+  .hero-sub{font-size:19px;line-height:1.5;color:var(--ink-1);max-width:580px;margin-bottom:48px}
+
+  .hero-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:88px}
+  .ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-size:14px;border:1px solid var(--line-2);border-radius:100px;color:var(--ink-0);transition:all .3s;background:rgba(255,255,255,.02)}
+  .ghost:hover{border-color:var(--magenta);background:rgba(var(--magenta-rgb),.08)}
+  .ghost-play{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:9px}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hero-stats > div{padding:28px 24px;border-right:1px solid var(--line)}
+  .hero-stats > div:last-child{border-right:0}
+  .hero-stats .num{font-size:34px;font-weight:500;letter-spacing:-.02em;background:linear-gradient(135deg,#fff,#cdb6dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-stats .lbl{font-size:12px;color:var(--ink-2);font-family:var(--mono-font),monospace;letter-spacing:.06em;margin-top:6px;text-transform:uppercase}
+
+  /* Floating chips around hero */
+  .hero-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-size:12px;font-family:var(--mono-font),monospace;
+    color:var(--ink-1);background:rgba(20,8,32,.7);backdrop-filter:blur(20px);
+    border:1px solid var(--line-2);border-radius:100px;animation:floatChip 6s ease-in-out infinite}
+  .hero-chip svg{width:13px;height:13px;color:var(--glow)}
+  .hero-chip.c1{top:240px;right:8%;animation-delay:0s}
+  .hero-chip.c2{top:380px;right:18%;animation-delay:1s}
+  .hero-chip.c3{top:520px;right:4%;animation-delay:2s}
+  @keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* ============ MARQUEE ============ */
+  .marquee{padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 10%, black 90%, transparent);background:rgba(0,0,0,.2)}
+  .marquee-track{display:flex;gap:64px;animation:scroll 30s linear infinite;width:max-content;align-items:center}
+  .marquee-item{font-family:var(--italic-font),serif;font-style:italic;font-size:32px;color:var(--ink-2);white-space:nowrap;display:flex;align-items:center;gap:64px}
+  .marquee-item::after{content:"✦";color:var(--magenta);font-style:normal;font-size:18px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ============ SECTION HEADERS ============ */
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:64px;flex-wrap:wrap}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono-font),monospace;font-size:11px;color:var(--ink-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
+  .eyebrow::before{content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--magenta))}
+  .section-head h2{font-size:clamp(36px,5vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1.02;max-width:780px}
+  .section-head h2 .italic{font-family:var(--italic-font),serif;font-style:italic;color:var(--glow);font-weight:400}
+  .section-head p{font-size:16px;color:var(--ink-1);max-width:340px;line-height:1.55}
+
+  /* ============ SERVICES ============ */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .service{background:var(--bg-1);padding:36px 32px 32px;position:relative;transition:background .4s;overflow:hidden;cursor:pointer;min-height:340px;display:flex;flex-direction:column}
+  .service::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--x,50%) var(--y,50%), rgba(var(--magenta-rgb),.12), transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
+  .service:hover::before{opacity:1}
+  .service:hover{background:var(--bg-2)}
+  .service-num{font-family:var(--mono-font),monospace;font-size:11px;color:var(--ink-3);letter-spacing:.1em;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .service-num::after{content:"";flex:1;height:1px;background:var(--line)}
+  .service-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(var(--plum-rgb),.3),rgba(var(--magenta-rgb),.3));border:1px solid var(--line-2);display:grid;place-items:center;margin-bottom:24px;transition:all .4s;color:var(--glow)}
+  .service:hover .service-icon{transform:rotate(-5deg) scale(1.05);background:linear-gradient(135deg,var(--plum),var(--magenta));color:#fff;border-color:var(--magenta)}
+  .service h3{font-size:22px;font-weight:500;letter-spacing:-.015em;margin-bottom:12px}
+  .service p{font-size:14px;color:var(--ink-1);line-height:1.55;margin-bottom:24px;flex:1}
+  .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .service-tags span{font-size:10.5px;font-family:var(--mono-font),monospace;color:var(--ink-2);padding:4px 9px;border:1px solid var(--line);border-radius:100px;letter-spacing:.04em}
+  .service-arrow{position:absolute;top:32px;right:32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink-2);transition:all .4s}
+  .service:hover .service-arrow{background:var(--magenta);border-color:var(--magenta);color:#fff;transform:rotate(-45deg)}
+
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+  .about-left h2{font-size:clamp(36px,5vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1.04;margin-bottom:28px}
+  .about-left h2 .italic{font-family:var(--italic-font),serif;font-style:italic;color:var(--glow);font-weight:400}
+  .about-left p{font-size:16px;color:var(--ink-1);line-height:1.6;margin-bottom:20px;max-width:520px}
+
+  .pill-list{display:flex;flex-direction:column;gap:0;margin-top:36px;border-top:1px solid var(--line)}
+  .pill-list > div{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding .4s}
+  .pill-list > div:hover{padding-left:12px}
+  .pill-list b{color:var(--ink-0);font-weight:500}
+  .pill-list i{font-family:var(--italic-font),serif;font-style:italic;color:var(--glow);font-size:18px}
+
+  .about-card{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,rgba(var(--plum-rgb),.15),rgba(var(--magenta-rgb),.05));border:1px solid var(--line-2);padding:40px;aspect-ratio:.85}
+  .about-card::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 20% 20%, rgba(var(--magenta-rgb),.3), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(var(--plum-rgb),.4), transparent 50%);
+    z-index:0;animation:cardGlow 8s ease-in-out infinite alternate}
+  @keyframes cardGlow{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+  .about-card-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+  .about-rings{display:grid;place-items:center;flex:1;position:relative}
+  .ring{position:absolute;border-radius:50%;border:1px solid var(--line-2);animation:pulse 4s ease-in-out infinite}
+  .ring:nth-child(1){width:90%;aspect-ratio:1;animation-delay:0s}
+  .ring:nth-child(2){width:65%;aspect-ratio:1;animation-delay:.5s;border-color:rgba(var(--magenta-rgb),.3)}
+  .ring:nth-child(3){width:40%;aspect-ratio:1;animation-delay:1s;border-color:rgba(var(--glow-rgb),.4)}
+  .ring-core{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--plum),var(--magenta));
+    box-shadow:0 0 60px var(--magenta), inset 0 0 30px rgba(255,255,255,.15);
+    display:grid;place-items:center;animation:corePulse 3s ease-in-out infinite;padding:14px}
+  .ring-core img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.05);opacity:1}}
+  @keyframes corePulse{0%,100%{box-shadow:0 0 60px var(--magenta), inset 0 0 30px rgba(255,255,255,.15)}50%{box-shadow:0 0 100px var(--magenta), inset 0 0 30px rgba(255,255,255,.25)}}
+
+  .about-stat{display:flex;align-items:flex-end;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line)}
+  .about-stat strong{font-size:54px;font-weight:500;letter-spacing:-.03em;line-height:1;background:linear-gradient(135deg,#fff,#cdb6dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .about-stat span{font-family:var(--mono-font),monospace;font-size:11px;color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;text-align:right;line-height:1.5}
+
+  /* ============ CONTACT ============ */
+  .contact{position:relative}
+  .contact-inner{background:linear-gradient(180deg,rgba(26,11,46,.6),rgba(18,8,33,.3));border:1px solid var(--line-2);border-radius:32px;padding:80px 64px;overflow:hidden;position:relative}
+  .contact-inner::before{content:"";position:absolute;inset:-1px;background:conic-gradient(from 0deg, transparent, var(--magenta), transparent 30%);opacity:.3;animation:rotate 8s linear infinite;z-index:0}
+  .contact-inner::after{content:"";position:absolute;inset:1px;background:linear-gradient(180deg,#100620,#0a0410);border-radius:31px;z-index:1}
+  @keyframes rotate{to{transform:rotate(360deg)}}
+  .contact-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .contact-left h2{font-size:clamp(36px,4.4vw,60px);font-weight:500;letter-spacing:-.03em;line-height:1.02;margin-bottom:24px}
+  .contact-left h2 .italic{font-family:var(--italic-font),serif;font-style:italic;color:var(--glow);font-weight:400}
+  .contact-left p{color:var(--ink-1);font-size:16px;line-height:1.6;margin-bottom:40px;max-width:440px}
+
+  .info{display:flex;flex-direction:column;gap:14px}
+  .info-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);transition:all .3s}
+  .info-row:hover{border-color:var(--line-2);background:rgba(var(--magenta-rgb),.05)}
+  .info-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,rgba(var(--plum-rgb),.3),rgba(var(--magenta-rgb),.3));display:grid;place-items:center;color:var(--glow);flex-shrink:0}
+  .info-row b{display:block;font-size:11px;color:var(--ink-2);font-family:var(--mono-font),monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;font-weight:400}
+  .info-row span{font-size:15px;color:var(--ink-0)}
+
+  form{display:flex;flex-direction:column;gap:14px}
+  .field{position:relative}
+  .field label{position:absolute;top:14px;left:18px;font-family:var(--mono-font),monospace;font-size:10px;color:var(--ink-2);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+  .field input,.field textarea,.field select{width:100%;padding:34px 18px 14px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;color:var(--ink-0);font:inherit;font-size:15px;transition:all .3s;font-family:inherit}
+  .field textarea{min-height:120px;resize:vertical}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--magenta);background:rgba(var(--magenta-rgb),.05);box-shadow:0 0 0 4px rgba(var(--magenta-rgb),.1)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .submit{margin-top:8px;padding:16px 22px;border-radius:14px;background:linear-gradient(135deg,var(--plum),var(--magenta));color:#fff;font-weight:500;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:all .3s;box-shadow:0 10px 40px -10px var(--magenta);position:relative;overflow:hidden}
+  .submit::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--magenta),var(--glow));opacity:0;transition:opacity .3s}
+  .submit:hover{transform:translateY(-1px)}
+  .submit:hover::before{opacity:1}
+  .submit > *{position:relative;z-index:1}
+
+  /* ============ FOOTER ============ */
+  footer{padding:48px 0 36px;border-top:1px solid var(--line);position:relative;z-index:2}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot-row p{font-family:var(--mono-font),monospace;font-size:11px;color:var(--ink-2);letter-spacing:.06em}
+  .socials{display:flex;gap:8px}
+  .socials a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-1);transition:all .3s}
+  .socials a:hover{border-color:var(--magenta);background:rgba(var(--magenta-rgb),.1);color:#fff;transform:translateY(-2px)}
+
+  /* ============ REVEAL ANIMATIONS ============ */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-delay-1{transition-delay:.08s}
+  .reveal-delay-2{transition-delay:.16s}
+  .reveal-delay-3{transition-delay:.24s}
+  .reveal-delay-4{transition-delay:.32s}
+  .reveal-delay-5{transition-delay:.4s}
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .nav-links{display:none}
+    .services{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr;gap:48px}
+    .contact-content{grid-template-columns:1fr;gap:48px}
+    .contact-inner{padding:48px 32px}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .hero-stats > div:nth-child(2){border-right:0}
+    .hero-stats > div:nth-child(1),.hero-stats > div:nth-child(2){border-bottom:1px solid var(--line)}
+    .hero-chip{display:none}
+    section{padding:96px 0}
+    .hero{padding-top:160px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 20px}
+    .field-row{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr}
+    .hero-stats > div{border-right:0;border-bottom:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="ambient">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+</div>
+<div class="noise"></div>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav-row">
+      <a href="#home" class="logo" aria-label="Pixel Gear — home">
+        <img src="assets/pixel-gear-logo.png" alt="Pixel Gear" class="logo-img"/>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="cta">
+        <span>Start a project</span>
+        <span class="cta-arrow">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div style="position:relative;max-width:920px">
+        <div class="badge reveal"><span class="dot"></span> <b>Your trusted digital growth partner in Bangladesh</b> · Dhaka, BD</div>
+        <h1 class="reveal reveal-delay-1">
+          <span>Turning ideas</span><br/>
+          <span>into</span> <span class="italic">impact</span><br/>
+          <span>through design.</span>
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+          A full-service digital agency in Dhaka — we help brands grow online with end-to-end solutions across creative, performance, web and SEO.
+        </p>
+        <div class="hero-row reveal reveal-delay-3">
+          <a href="#contact" class="cta">
+            <span>Get your free proposal</span>
+            <span class="cta-arrow">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="#services" class="ghost">
+            <span class="ghost-play">▶</span>
+            <span>See our services</span>
+          </a>
+        </div>
+
+        <div class="hero-chip c1 reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          SEO · +218% organic
+        </div>
+        <div class="hero-chip c2 reveal reveal-delay-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg>
+          4.9 client rating
+        </div>
+        <div class="hero-chip c3 reveal reveal-delay-5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+          ROI · 4.2× avg
+        </div>
+      </div>
+
+      <div class="hero-stats reveal reveal-delay-5" style="margin-top:96px">
+        <div><div class="num" data-num="120">0+</div><div class="lbl">Projects Delivered</div></div>
+        <div><div class="num" data-num="42">0</div><div class="lbl">Active Brands</div></div>
+        <div><div class="num" data-num="98">0%</div><div class="lbl">Client Retention</div></div>
+        <div><div class="num">4.2×</div><div class="lbl">Avg. ROI Lift</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">creative design</span>
+      <span class="marquee-item">paid advertising</span>
+      <span class="marquee-item">web development</span>
+      <span class="marquee-item">SEO &amp; organic growth</span>
+      <span class="marquee-item">social media</span>
+      <span class="marquee-item">strategy &amp; analytics</span>
+      <span class="marquee-item">creative design</span>
+      <span class="marquee-item">paid advertising</span>
+      <span class="marquee-item">web development</span>
+      <span class="marquee-item">SEO &amp; organic growth</span>
+      <span class="marquee-item">social media</span>
+      <span class="marquee-item">strategy &amp; analytics</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow reveal">02 — What we do</div>
+          <h2 class="reveal reveal-delay-1">Six disciplines, <span class="italic">one</span> measurable outcome.</h2>
+        </div>
+        <p class="reveal reveal-delay-2">From scroll-stopping creatives to ROI-focused ads — every service ladders up to growth you can read on a dashboard.</p>
+      </div>
+
+      <div class="services reveal reveal-delay-1">
+
+        <article class="service">
+          <div class="service-num">01 / Brand</div>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20 4 4 0 0 0 0-8 2 2 0 0 1 0-4 6 6 0 0 0 0-8z"/></svg>
+          </div>
+          <span class="service-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          <h3>Creative Design</h3>
+          <p>Eye-catching banners, social creatives &amp; brand assets engineered for maximum engagement.</p>
+          <div class="service-tags"><span>Banners</span><span>Social</span><span>Branding</span><span>Motion</span></div>
+        </article>
+
+        <article class="service">
+          <div class="service-num">02 / Performance</div>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <span class="service-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          <h3>Paid Advertising</h3>
+          <p>ROI-focused ads across Google GDN, YouTube &amp; top Bangladeshi news portals.</p>
+          <div class="service-tags"><span>Google GDN</span><span>YouTube</span><span>Retargeting</span></div>
+        </article>
+
+        <article class="service">
+          <div class="service-num">03 / Build</div>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <span class="service-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          <h3>Website &amp; Development</h3>
+          <p>Fast, responsive, SEO-optimized websites built to convert visitors into customers.</p>
+          <div class="service-tags"><span>UI / UX</span><span>Webflow</span><span>Custom</span><span>SEO-ready</span></div>
+        </article>
+
+        <article class="service">
+          <div class="service-num">04 / Insight</div>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="5" width="3" height="13"/></svg>
+          </div>
+          <span class="service-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          <h3>Strategy &amp; Analytics</h3>
+          <p>Data-driven planning, KPI tracking &amp; transparent reporting for sustainable growth.</p>
+          <div class="service-tags"><span>GA4</span><span>KPI</span><span>Reports</span></div>
+        </article>
+
+        <article class="service">
+          <div class="service-num">05 / Reach</div>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <span class="service-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          <h3>SEO &amp; Organic Growth</h3>
+          <p>Local, On-Page, Off-Page &amp; E-commerce SEO to rank higher and attract the right audience.</p>
+          <div class="service-tags"><span>Local</span><span>On-page</span><span>Backlinks</span><span>E-com</span></div>
+        </article>
+
+        <article class="service">
+          <div class="service-num">06 / Community</div>
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="service-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          <h3>Social Media Marketing</h3>
+          <p>Strategic campaigns on Facebook &amp; Instagram to grow brand presence &amp; engagement.</p>
+          <div class="service-tags"><span>Meta</span><span>Content</span><span>Community</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left">
+          <div class="eyebrow reveal">03 — About us</div>
+          <h2 class="reveal reveal-delay-1">Local expertise.<br/><span class="italic">Global</span> standards.</h2>
+          <p class="reveal reveal-delay-2">Pixel Gear is your trusted digital growth partner in Bangladesh — a full-service agency where creative thinkers, performance marketers and engineers work shoulder-to-shoulder under one roof.</p>
+          <p class="reveal reveal-delay-3">We don't do one-size-fits-all. Every brand we work with gets a custom strategy, a dedicated account manager and reporting you can actually read.</p>
+          <div class="pill-list reveal reveal-delay-4">
+            <div><b>Data-driven growth</b><i>01</i></div>
+            <div><b>Transparent real-time reporting</b><i>02</i></div>
+            <div><b>Dedicated account manager</b><i>03</i></div>
+            <div><b>Creative + technical team, one roof</b><i>04</i></div>
+            <div><b>Proven results across industries</b><i>05</i></div>
+          </div>
+        </div>
+
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-inner">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="eyebrow" style="margin-bottom:8px">Our promise</div>
+                <div style="font-family:'Instrument Serif',serif;font-size:28px;font-style:italic;line-height:1.2;max-width:260px">Measurable results, every quarter — no fluff.</div>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);letter-spacing:.08em">EST. 2023</span>
+            </div>
+
+            <div class="about-rings">
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="ring-core">
+                <img src="assets/pixel-gear-logo.png" alt="Pixel Gear"/>
+              </div>
+            </div>
+
+            <div class="about-stat">
+              <strong>4.2×</strong>
+              <span>Average client<br/>ROI uplift</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-content">
+          <div class="contact-left">
+            <div class="eyebrow reveal">04 — Let's talk</div>
+            <h2 class="reveal reveal-delay-1">Ready to <span class="italic">grow</span> your brand?</h2>
+            <p class="reveal reveal-delay-2">Tell us a little about your project. We'll send back a personalized proposal within 48 hours — tailored to your goals, audience and budget.</p>
+
+            <div class="info reveal reveal-delay-3">
+              <div class="info-row">
+                <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div><b>Email</b><span><a href="mailto:contact@pixelgear.click">contact@pixelgear.click</a></span></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></div>
+                <div><b>Phone</b><span><a href="tel:+8801613576083">+880 1613-576083</a></span></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><b>Studio</b><span>Dhaka, Bangladesh</span></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                <div><b>Web</b><span>www.pixelgear.click</span></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="reveal reveal-delay-2" id="contact-form">
+            <div class="field-row">
+              <div class="field">
+                <label for="f-first">First name</label>
+                <input id="f-first" type="text" required placeholder="Ayesha"/>
+              </div>
+              <div class="field">
+                <label for="f-last">Last name</label>
+                <input id="f-last" type="text" required placeholder="Rahman"/>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-email">Email address</label>
+              <input id="f-email" type="email" required placeholder="you@brand.com"/>
+            </div>
+            <div class="field">
+              <label for="f-service">What do you need help with?</label>
+              <select id="f-service">
+                <option>Creative Design</option>
+                <option>Paid Advertising</option>
+                <option>Website &amp; Development</option>
+                <option>SEO &amp; Organic Growth</option>
+                <option>Social Media Marketing</option>
+                <option>Strategy &amp; Analytics</option>
+                <option>Multiple services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-message">Tell us about your project</label>
+              <textarea id="f-message" placeholder="A few sentences about your brand, goals and timeline..."></textarea>
+            </div>
+            <button class="submit" type="submit">
+              <span>Send my proposal request</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot-row">
+      <p>© 2026 Pixel Gear — Digital Growth Partner · Dhaka, Bangladesh</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Sticky nav state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled', window.scrollY>30); },{passive:true});
+
+  // Active link highlighting
+  const sections = ['home','services','about','contact'].map(id=>document.getElementById(id));
+  const links = Array.from(document.querySelectorAll('.nav-links a'));
+  const linkFor = id => links.find(a=>a.getAttribute('href')==='#'+id);
+  const sIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const l = linkFor(e.target.id);
+        if(l) l.classList.add('active');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s=>s && sIO.observe(s));
+
+  // Smooth scroll for in-page anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const href = a.getAttribute('href');
+      if(href==='#' || href.length<2) return;
+      const el = document.getElementById(href.slice(1));
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+
+  // Counter animation
+  const counters = document.querySelectorAll('.num[data-num]');
+  const cIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.num,10);
+      const suffix = el.textContent.replace(/[\d]/g,'');
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target/40));
+      const tick = ()=>{
+        cur = Math.min(target, cur+step);
+        el.textContent = cur + suffix;
+        if(cur<target) requestAnimationFrame(tick);
+      };
+      tick();
+      cIO.unobserve(el);
+    });
+  },{threshold:.4});
+  counters.forEach(c=>cIO.observe(c));
+
+  // Cursor-tracking glow on service cards
+  document.querySelectorAll('.service').forEach(card=>{
+    card.addEventListener('pointermove',(e)=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--x', (e.clientX-r.left)+'px');
+      card.style.setProperty('--y', (e.clientY-r.top)+'px');
+    });
+  });
+
+  // Subtle parallax on orbs
+  document.addEventListener('pointermove',(e)=>{
+    const x = (e.clientX/window.innerWidth - .5);
+    const y = (e.clientY/window.innerHeight - .5);
+    document.querySelectorAll('.orb').forEach((o,i)=>{
+      const f = (i+1)*8;
+      o.style.transform = `translate(${x*f}px, ${y*f}px)`;
+    });
+  });
+
+  // Contact form: client-side success state (no backend wired)
+  const form = document.getElementById('contact-form');
+  if(form){
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const btn = form.querySelector('.submit');
+      const label = btn.querySelector('span');
+      label.textContent = "✓ Sent — we'll reply in 48h";
+      btn.style.background = '#1b6b3a';
+      btn.disabled = true;
+    });
+  }
+</script>
+
+</body>
+</html>
